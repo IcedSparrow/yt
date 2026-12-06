@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>IleZaKm – Launch Control (render)</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="timings.js"></script>
+<script src="film.js"></script>
+<script>
+const S = Number(new URLSearchParams(location.search).get('s') || 1);
+const cv = document.getElementById('c'); cv.width = FILM.W * S; cv.height = FILM.H * S;
+const ctx = cv.getContext('2d');
+window.draw = (t, opt) => { ctx.setTransform(S, 0, 0, S, 0, 0); ctx.clearRect(0, 0, FILM.W, FILM.H); FILM.renderFrame(ctx, t, opt || {}); };
+window.ready = FILM.loadAssets('').then(() => { window.draw(Number(new URLSearchParams(location.search).get('t') || 0)); return true; });
+</script></body></html>
