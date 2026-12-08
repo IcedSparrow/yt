@@ -1,0 +1,4 @@
+tags:
+  # Tests that execute the host's ffmpeg/ffprobe (skipped automatically when missing).
+  ffmpeg:
+    timeout: 2x

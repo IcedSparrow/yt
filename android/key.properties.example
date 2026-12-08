@@ -1,0 +1,7 @@
+# Copy to android/key.properties (git-ignored) and fill in. Never commit the real file.
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME
+# Production AdMob App ID from the AdMob console (Apps -> App settings).
+admob.appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY

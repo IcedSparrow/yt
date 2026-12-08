@@ -1,0 +1,21 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - lib/l10n/generated/**
+    - android/**
+    - web/**
+  language:
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Private named constructor params keep the public API readable.
+    prefer_initializing_formals: false
+    avoid_print: true
+    prefer_const_constructors: true
+    prefer_final_locals: true
+    unawaited_futures: true
+    cancel_subscriptions: true
+    close_sinks: false
