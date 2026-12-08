@@ -54,9 +54,12 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["admobAppId"] = testAdmobAppId
-        ndk {
-            // FFmpegKit ships these ABIs; x86 (32-bit) is not needed on real devices.
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
+        // Flutter only ships armeabi-v7a, arm64-v8a and x86_64; drop FFmpegKit's
+        // unused 32-bit x86 libraries. (--split-per-abi sets its own filters.)
+        if (!project.hasProperty("split-per-abi")) {
+            ndk {
+                abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
+            }
         }
     }
 
