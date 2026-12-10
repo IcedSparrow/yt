@@ -758,18 +758,18 @@ function screenBudget(ctx, t, sx, sy, sw, sh) {
   appCard(ctx, sx + 30, sy + 200, sw - 60, 220);
   text(ctx, 'BUDŻET', sx + 56, sy + 248, { f: F.MONO, size: 17, color: '#7F95A3', align: 'left', ls: 2 });
   text(ctx, '1 500 zł', sx + 56, sy + 320, { f: F.X, size: 64, color: C.white, align: 'left' });
-  const k = eio(P(t, 76.6, 77.3)) * 0.68;
+  const k = eio(P(t, 76.4, 76.95)) * 0.68;
   rr(ctx, sx + 56, sy + 360, sw - 112, 18, 9); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
   rr(ctx, sx + 56, sy + 360, (sw - 112) * k, 18, 9); ctx.fillStyle = C.cyan; ctx.fill();
   text(ctx, Math.round(k * 100) + '% wykorzystane', sx + 56, sy + 405, { f: F.S, size: 24, color: '#B7C3CA', align: 'left' });
   const items = [['Paliwo', '600 zł'], ['Wymiana oleju', '350 zł'], ['Opony zimowe', '160 zł']];
-  items.forEach(([l, v], i) => { const yy = sy + 450 + i * 110, kk = P(t, 76.8 + i * 0.1, 77.1 + i * 0.1);
+  items.forEach(([l, v], i) => { const yy = sy + 450 + i * 110, kk = P(t, 76.5 + i * 0.08, 76.75 + i * 0.08);
     ctx.save(); ctx.globalAlpha *= kk; appCard(ctx, sx + 30, yy, sw - 60, 92);
     text(ctx, l, sx + 56, yy + 56, { f: F.S, size: 30, color: C.white, align: 'left' }); text(ctx, v, sx + sw - 56, yy + 56, { f: F.B, size: 32, color: C.yellow, align: 'right' }); ctx.restore(); });
 }
 function screenRemind(ctx, t, sx, sy, sw, sh) {
   appHeader(ctx, sx, sy, sw, 'Przypomnienia', 'NADCHODZĄCE');
-  const items = [['Przegląd techniczny', 'za 14 dni', 78.62], ['Ubezpieczenie OC', 'za 32 dni', 79.42], ['Wymiana oleju', 'za 1 200 km', 80.1]];
+  const items = [['Przegląd techniczny', 'za 14 dni', 78.15], ['Ubezpieczenie OC', 'za 32 dni', 79.2], ['Wymiana oleju', 'za 1 200 km', 80.1]];
   items.forEach(([l, s, ts], i) => { const yy = sy + 210 + i * 150, k = P(t, ts, ts + 0.3);
     ctx.save(); ctx.globalAlpha *= clamp(k * 1.5); ctx.translate(0, (1 - eo(k)) * -40);
     appCard(ctx, sx + 30, yy, sw - 60, 128);
@@ -814,7 +814,7 @@ function appScene(ctx, t) {
     mtext(ctx, 'ZAOBSERWUJ', 540, 330, P(t, 81.15, 81.45), { f: F.X, size: 128, color: C.white });
     ctx.save(); ctx.globalAlpha = clamp(ek * 1.5); ctx.translate(0, (1 - eo(ek)) * 80);
     panel(ctx, 170, 470, 740, 640, { r: 44, fill: 'rgba(8,28,40,0.94)', border: 'rgba(44,198,238,0.35)' });
-    logoImg(ctx, 540, 640, 230, { radius: 0.5 });
+    logoImg(ctx, 540, 640, 230, { radius: 0.5, sweep: t < 84 ? P(t, 82.3, 83.3) : P(t, 85.2, 86.2) });
     text(ctx, 'IleZaKm', 540, 860, { f: F.X, size: 92, color: C.white });
     text(ctx, 'Motoryzacyjne ciekawostki i porady', 540, 920, { f: F.M, size: 38, color: '#9FB3BF' });
     const tap = P(t, 81.85, 82.15), on = t >= 82.0, bx = 290, by = 975, bw = 500, bh = 92;
@@ -823,6 +823,13 @@ function appScene(ctx, t) {
     else { ctx.fillStyle = 'rgba(44,198,238,0.10)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.cyan; ctx.stroke();
       text(ctx, 'OBSERWUJESZ', 510, by + 62, { f: F.X, size: 50, color: C.cyan, ls: 3 }); icon(ctx, 'check', 700, by + 46, 30, C.cyan, 4); }
     if (tap > 0 && tap < 1) { ctx.beginPath(); ctx.arc(640, by + 46, 20 + 70 * eo(tap), 0, 7); ctx.strokeStyle = hexA('#FFFFFF', 0.6 * (1 - tap)); ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.restore();
+    // treści profilu – pojawiają się przed wypowiedzeniem
+    const tags = [['CIEKAWOSTKI', 84.45, C.cyan], ['PORADY', 85.95, C.yellow], ['DLA KIEROWCÓW', 86.3, C.white]];
+    let tx = 540 - (tags.reduce((a, g) => a + tw(ctx, g[0], F.S, 32, 2.5) + 32 * 1.2, 0) + 2 * 24) / 2;
+    tags.forEach(([lab, ts, col]) => { const w = tw(ctx, lab, F.S, 32, 2.5) + 32 * 1.2;
+      chip(ctx, lab, tx + w / 2, 1225, { k: P(t, ts, ts + 0.3), color: col, size: 32 }); tx += w + 24; });
+    ctx.save();
     ctx.restore();
   }
 }
@@ -868,7 +875,7 @@ function scene(ctx, t, opt) {
   // ---- MODEL ----
   let mA = 0, mK = 0;
   if (hook === 'B' && t < 4.3) { mA = 1 - P(t, 3.55, 4.15); mK = 1; }
-  else { mA = P(t, 4.4, 4.6) * (1 - P(t, 52.7, 53.0)) + P(t, 57.2, 57.55) * (1 - P(t, 63.4, 63.8)); mK = t < 57 ? P(t, 4.5, 8.4) : 1; }
+  else { mA = P(t, 3.75, 3.95) * (1 - P(t, 52.7, 53.0)) + P(t, 57.2, 57.55) * (1 - P(t, 63.4, 63.8)); mK = t < 57 ? P(t, 3.8, 8.0) : 1; }
   const camUse = hook === 'B' && t < 4.3 ? { x: 540, y: 760, s: 0.55, sy: 800 } : cam;
   if (mA > 0) {
     const hl = {
@@ -936,7 +943,7 @@ function scene(ctx, t, opt) {
   text(ctx, 'PRZEKRÓJ CYLINDRA · 4 SUWY', 540, 345, { f: F.MONO, size: 22, color: C.grey, ls: 4, alpha: P(t, 6.3, 6.6) * (1 - P(t, 8.85, 9.1)) });
   // karty
   compCard(ctx, t, th); cycleCard(ctx, t, th); glowScene(ctx, t); summaryCards(ctx, t);
-  if (t >= 59.3 && t < 63.8) mtext(ctx, 'TAK DZIAŁA DIESEL', 540, 250, P(t, 57.6, 58.0) * 0 + P(t, 59.4, 59.75), { f: F.X, size: 84, color: C.white }, P(t, 63.4, 63.7));
+  if (t >= 59.3 && t < 63.8) mtext(ctx, 'TAK DZIAŁA DIESEL', 540, 250, P(t, 59.66, 59.98), { f: F.X, size: 84, color: C.white }, P(t, 63.4, 63.7));
   stepPill(ctx, t);
   commentScene(ctx, t);
   if (t >= 67.5) appScene(ctx, t);
