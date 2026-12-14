@@ -210,7 +210,7 @@ function discShot(ctx, t) {
   const ck = P(t, 19.15, 19.55); if (ck <= 0) return;
   const size = 104, gp = size * 0.24, wK = tw(ctx, 'KLOCKI', F.X, size), wP = tw(ctx, '+', F.X, size), wT = tw(ctx, 'TARCZE', F.X, size);
   const kT = eio(P(t, 21.5, 21.9)), tot = lerp(wK, wK + gp + wP + gp + wT, kT), x0 = 540 - tot / 2, cw = Math.max(tot, 420) + 130;
-  ctx.save(); ctx.globalAlpha = clamp(ck * 1.5); ctx.translate(0, (1 - eo(ck)) * 40);
+  ctx.save(); ctx.globalAlpha = clamp(ck * 1.5) * (1 - P(t, 22.1, 22.42)); ctx.translate(0, (1 - eo(ck)) * 40);
   panel(ctx, 540 - cw / 2, 880, cw, 250, { r: 26, fill: 'rgba(12,13,16,0.9)', border: kT > 0.5 ? hexA(OR, 0.5) : 'rgba(255,255,255,0.12)' });
   text(ctx, 'ZAKRES WYMIANY', 540, 938, { f: F.MONO, size: 22, color: '#9AA0A8', ls: 4 });
   mtext(ctx, 'KLOCKI', x0, 1068, P(t, 19.86, 20.2), { f: F.X, size, color: C.white, align: 'left' });
@@ -566,7 +566,7 @@ function safetyShot(ctx, t) {
   ];
   const act = t >= 61.55 ? 2 : t >= 60.6 ? 1 : 0;
   cards.forEach((c, i) => {
-    const k = P(t, c.lines[0][1] - 0.1, c.lines[0][1] + 0.3); if (k <= 0) return;
+    const k = P(t, c.lines[0][1] - 0.1, c.lines[0][1] + 0.3) * (1 - P(t, 63.05, 63.32)); if (k <= 0) return;
     const dim = i === act ? 1 : 0.5 + 0.5 * (1 - P(t, cards[Math.min(2, i + 1)].lines[0][1] - 0.1, cards[Math.min(2, i + 1)].lines[0][1] + 0.3));
     ctx.save(); ctx.globalAlpha = clamp(k * 1.5) * (i === act ? 1 : Math.max(0.55, dim)); ctx.translate((1 - eo(k)) * 80, 0);
     panel(ctx, 90, c.y, 900, 196, { r: 26, fill: 'rgba(12,13,16,0.92)', border: hexA(c.col, i === act ? 0.8 : 0.3) });
@@ -596,7 +596,7 @@ function gasketShot(ctx, t) {
     draw('PRZEGRZANIE', 960, 150); draw('SILNIKA', 1078, 104);
   }
   const ck = P(t, 65.05, 65.4);
-  if (ck > 0) { ctx.save(); ctx.globalAlpha = clamp(ck * 1.5); ctx.translate(0, (1 - eo(ck)) * 40);
+  if (ck > 0) { ctx.save(); ctx.globalAlpha = clamp(ck * 1.5) * (1 - P(t, 66.42, 66.7)); ctx.translate(0, (1 - eo(ck)) * 40);
     panel(ctx, 90, 860, 900, 270, { r: 26, fill: 'rgba(12,13,16,0.92)', border: hexA(RED, 0.5) });
     ctx.fillStyle = RED; ctx.fillRect(130, 860, 820 * eo(P(t, 65.2, 65.7)), 4);
     text(ctx, 'MOŻLIWY SKUTEK PRZEGRZANIA', 540, 920, { f: F.MONO, size: 20, color: '#9AA0A8', ls: 3 });
@@ -631,12 +631,15 @@ function radioShot(ctx, t) {
       rr(ctx, x0 + u * w - 2, y - hh / 2, 4, hh, 2); ctx.fillStyle = hexA(OR, 0.75); ctx.fill(); }
     ctx.restore(); }
   // GŁOŚNIEJSZE RADIO ≠ NAPRAWIONY SAMOCHÓD
-  if (msg > 0) {
-    const sk = P(t, 68.45, 68.8); ctx.save(); ctx.globalAlpha = clamp(sk * 1.5); glyph(ctx, 'speaker', 540, 500, 120, C.white, 4.5);
+  const mo = P(t, 69.95, 70.28);
+  if (msg > 0 && mo < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - mo;
+    const sk = P(t, 68.45, 68.8); ctx.save(); ctx.globalAlpha *= clamp(sk * 1.5); glyph(ctx, 'speaker', 540, 500, 120, C.white, 4.5);
     const s = eo(P(t, 68.85, 69.2)); ctx.strokeStyle = RED; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(470, 430); ctx.lineTo(470 + 140 * s, 430 + 140 * s); ctx.stroke(); ctx.restore();
     mtext(ctx, 'GŁOŚNIEJSZE RADIO', 540, 760, P(t, 68.5, 68.85), { f: F.X, size: 96, color: C.white });
     mtext(ctx, '≠', 540, 905, P(t, 68.85, 69.15), { f: F.X, size: 150, color: OR });
     mtext(ctx, 'NAPRAWIONY SAMOCHÓD', 540, 1045, P(t, 69.3, 69.65), { f: F.X, size: 96, color: C.white });
+    ctx.restore();
   }
 }
 
