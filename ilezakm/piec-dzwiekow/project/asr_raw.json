@@ -1,0 +1,1123 @@
+[
+ {
+  "start": 0.0,
+  "end": 3.9,
+  "text": " Pięć dźwięków samochodu, których nigdy nie powinieneś ignorować.",
+  "words": [
+   {
+    "w": " Pięć",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": " dźwięków",
+    "s": 0.44,
+    "e": 0.86
+   },
+   {
+    "w": " samochodu,",
+    "s": 0.86,
+    "e": 1.44
+   },
+   {
+    "w": " których",
+    "s": 1.64,
+    "e": 1.78
+   },
+   {
+    "w": " nigdy",
+    "s": 1.78,
+    "e": 2.34
+   },
+   {
+    "w": " nie",
+    "s": 2.34,
+    "e": 2.54
+   },
+   {
+    "w": " powinieneś",
+    "s": 2.54,
+    "e": 2.98
+   },
+   {
+    "w": " ignorować.",
+    "s": 2.98,
+    "e": 3.9
+   }
+  ]
+ },
+ {
+  "start": 4.26,
+  "end": 7.0,
+  "text": " Zapisz ten film, zanim któryś usłyszysz w trasie.",
+  "words": [
+   {
+    "w": " Zapisz",
+    "s": 4.26,
+    "e": 4.5
+   },
+   {
+    "w": " ten",
+    "s": 4.5,
+    "e": 4.76
+   },
+   {
+    "w": " film,",
+    "s": 4.76,
+    "e": 5.0
+   },
+   {
+    "w": " zanim",
+    "s": 5.04,
+    "e": 5.32
+   },
+   {
+    "w": " któryś",
+    "s": 5.32,
+    "e": 5.7
+   },
+   {
+    "w": " usłyszysz",
+    "s": 5.7,
+    "e": 6.1
+   },
+   {
+    "w": " w",
+    "s": 6.1,
+    "e": 6.32
+   },
+   {
+    "w": " trasie.",
+    "s": 6.32,
+    "e": 7.0
+   }
+  ]
+ },
+ {
+  "start": 7.14,
+  "end": 10.48,
+  "text": " Piąty może kosztować Cię nawet kilka tysięcy złotych.",
+  "words": [
+   {
+    "w": " Piąty",
+    "s": 7.14,
+    "e": 7.62
+   },
+   {
+    "w": " może",
+    "s": 7.62,
+    "e": 7.84
+   },
+   {
+    "w": " kosztować",
+    "s": 7.84,
+    "e": 8.34
+   },
+   {
+    "w": " Cię",
+    "s": 8.34,
+    "e": 8.48
+   },
+   {
+    "w": " nawet",
+    "s": 8.48,
+    "e": 8.84
+   },
+   {
+    "w": " kilka",
+    "s": 8.84,
+    "e": 9.16
+   },
+   {
+    "w": " tysięcy",
+    "s": 9.16,
+    "e": 9.58
+   },
+   {
+    "w": " złotych.",
+    "s": 9.58,
+    "e": 10.48
+   }
+  ]
+ },
+ {
+  "start": 10.62,
+  "end": 13.72,
+  "text": " Pierwszy, metaliczny pisk podczas hamowania.",
+  "words": [
+   {
+    "w": " Pierwszy,",
+    "s": 10.62,
+    "e": 11.32
+   },
+   {
+    "w": " metaliczny",
+    "s": 11.72,
+    "e": 12.3
+   },
+   {
+    "w": " pisk",
+    "s": 12.3,
+    "e": 12.64
+   },
+   {
+    "w": " podczas",
+    "s": 12.64,
+    "e": 13.06
+   },
+   {
+    "w": " hamowania.",
+    "s": 13.06,
+    "e": 13.72
+   }
+  ]
+ },
+ {
+  "start": 14.24,
+  "end": 16.54,
+  "text": " Może oznaczać zużyte klocki hamulcowe.",
+  "words": [
+   {
+    "w": " Może",
+    "s": 14.24,
+    "e": 14.38
+   },
+   {
+    "w": " oznaczać",
+    "s": 14.38,
+    "e": 15.04
+   },
+   {
+    "w": " zużyte",
+    "s": 15.04,
+    "e": 15.54
+   },
+   {
+    "w": " klocki",
+    "s": 15.54,
+    "e": 15.92
+   },
+   {
+    "w": " hamulcowe.",
+    "s": 15.92,
+    "e": 16.54
+   }
+  ]
+ },
+ {
+  "start": 16.92,
+  "end": 17.8,
+  "text": " Zignorujesz go?",
+  "words": [
+   {
+    "w": " Zignorujesz",
+    "s": 16.92,
+    "e": 17.44
+   },
+   {
+    "w": " go?",
+    "s": 17.44,
+    "e": 17.8
+   }
+  ]
+ },
+ {
+  "start": 18.18,
+  "end": 21.02,
+  "text": " Zamiast samych klocków, możesz wymieniać również tarcze.",
+  "words": [
+   {
+    "w": " Zamiast",
+    "s": 18.18,
+    "e": 18.48
+   },
+   {
+    "w": " samych",
+    "s": 18.48,
+    "e": 18.9
+   },
+   {
+    "w": " klocków,",
+    "s": 18.9,
+    "e": 19.44
+   },
+   {
+    "w": " możesz",
+    "s": 19.64,
+    "e": 19.8
+   },
+   {
+    "w": " wymieniać",
+    "s": 19.8,
+    "e": 20.22
+   },
+   {
+    "w": " również",
+    "s": 20.22,
+    "e": 20.58
+   },
+   {
+    "w": " tarcze.",
+    "s": 20.58,
+    "e": 21.02
+   }
+  ]
+ },
+ {
+  "start": 21.66,
+  "end": 26.2,
+  "text": " Drugi, buczenie, które narasta wraz z prędkością i zmienia się na zakrętach.",
+  "words": [
+   {
+    "w": " Drugi,",
+    "s": 21.66,
+    "e": 22.24
+   },
+   {
+    "w": " buczenie,",
+    "s": 22.56,
+    "e": 23.0
+   },
+   {
+    "w": " które",
+    "s": 23.18,
+    "e": 23.34
+   },
+   {
+    "w": " narasta",
+    "s": 23.34,
+    "e": 23.76
+   },
+   {
+    "w": " wraz",
+    "s": 23.76,
+    "e": 24.04
+   },
+   {
+    "w": " z",
+    "s": 24.04,
+    "e": 24.16
+   },
+   {
+    "w": " prędkością",
+    "s": 24.16,
+    "e": 24.78
+   },
+   {
+    "w": " i",
+    "s": 24.78,
+    "e": 25.02
+   },
+   {
+    "w": " zmienia",
+    "s": 25.02,
+    "e": 25.28
+   },
+   {
+    "w": " się",
+    "s": 25.28,
+    "e": 25.4
+   },
+   {
+    "w": " na",
+    "s": 25.4,
+    "e": 25.62
+   },
+   {
+    "w": " zakrętach.",
+    "s": 25.62,
+    "e": 26.2
+   }
+  ]
+ },
+ {
+  "start": 26.6,
+  "end": 29.46,
+  "text": " To charakterystyczny objaw zużytego łożyska koła.",
+  "words": [
+   {
+    "w": " To",
+    "s": 26.6,
+    "e": 26.76
+   },
+   {
+    "w": " charakterystyczny",
+    "s": 26.76,
+    "e": 27.66
+   },
+   {
+    "w": " objaw",
+    "s": 27.66,
+    "e": 28.0
+   },
+   {
+    "w": " zużytego",
+    "s": 28.0,
+    "e": 28.64
+   },
+   {
+    "w": " łożyska",
+    "s": 28.64,
+    "e": 29.1
+   },
+   {
+    "w": " koła.",
+    "s": 29.1,
+    "e": 29.46
+   }
+  ]
+ },
+ {
+  "start": 29.46,
+  "end": 33.6,
+  "text": " Trzeci, cykanie podczas ruszania na skręconych kołach.",
+  "words": [
+   {
+    "w": " Trzeci,",
+    "s": 29.46,
+    "e": 30.68
+   },
+   {
+    "w": " cykanie",
+    "s": 30.74,
+    "e": 31.3
+   },
+   {
+    "w": " podczas",
+    "s": 31.3,
+    "e": 31.72
+   },
+   {
+    "w": " ruszania",
+    "s": 31.72,
+    "e": 32.12
+   },
+   {
+    "w": " na",
+    "s": 32.12,
+    "e": 32.28
+   },
+   {
+    "w": " skręconych",
+    "s": 32.28,
+    "e": 32.84
+   },
+   {
+    "w": " kołach.",
+    "s": 32.84,
+    "e": 33.6
+   }
+  ]
+ },
+ {
+  "start": 33.86,
+  "end": 36.12,
+  "text": " Prawdopodobnie odzywa się zużyty przegub.",
+  "words": [
+   {
+    "w": " Prawdopodobnie",
+    "s": 33.86,
+    "e": 34.54
+   },
+   {
+    "w": " odzywa",
+    "s": 34.54,
+    "e": 34.94
+   },
+   {
+    "w": " się",
+    "s": 34.94,
+    "e": 35.12
+   },
+   {
+    "w": " zużyty",
+    "s": 35.12,
+    "e": 35.54
+   },
+   {
+    "w": " przegub.",
+    "s": 35.54,
+    "e": 36.12
+   }
+  ]
+ },
+ {
+  "start": 36.4,
+  "end": 38.28,
+  "text": " Nie czekaj aż skończy się holowaniem.",
+  "words": [
+   {
+    "w": " Nie",
+    "s": 36.4,
+    "e": 36.52
+   },
+   {
+    "w": " czekaj",
+    "s": 36.52,
+    "e": 36.86
+   },
+   {
+    "w": " aż",
+    "s": 36.86,
+    "e": 37.0
+   },
+   {
+    "w": " skończy",
+    "s": 37.0,
+    "e": 37.38
+   },
+   {
+    "w": " się",
+    "s": 37.38,
+    "e": 37.54
+   },
+   {
+    "w": " holowaniem.",
+    "s": 37.54,
+    "e": 38.28
+   }
+  ]
+ },
+ {
+  "start": 38.74,
+  "end": 42.6,
+  "text": " Czwarty, pisk spod maski, szczególnie na zimnym silniku.",
+  "words": [
+   {
+    "w": " Czwarty,",
+    "s": 38.74,
+    "e": 39.42
+   },
+   {
+    "w": " pisk",
+    "s": 39.6,
+    "e": 39.78
+   },
+   {
+    "w": " spod",
+    "s": 39.78,
+    "e": 40.14
+   },
+   {
+    "w": " maski,",
+    "s": 40.14,
+    "e": 40.58
+   },
+   {
+    "w": " szczególnie",
+    "s": 40.8,
+    "e": 41.22
+   },
+   {
+    "w": " na",
+    "s": 41.22,
+    "e": 41.38
+   },
+   {
+    "w": " zimnym",
+    "s": 41.38,
+    "e": 41.72
+   },
+   {
+    "w": " silniku.",
+    "s": 41.72,
+    "e": 42.6
+   }
+  ]
+ },
+ {
+  "start": 42.74,
+  "end": 45.94,
+  "text": " Winowajcą może być pasek osprzętu lub jego napinacz.",
+  "words": [
+   {
+    "w": " Winowajcą",
+    "s": 42.74,
+    "e": 43.32
+   },
+   {
+    "w": " może",
+    "s": 43.32,
+    "e": 43.54
+   },
+   {
+    "w": " być",
+    "s": 43.54,
+    "e": 43.76
+   },
+   {
+    "w": " pasek",
+    "s": 43.76,
+    "e": 44.1
+   },
+   {
+    "w": " osprzętu",
+    "s": 44.1,
+    "e": 44.7
+   },
+   {
+    "w": " lub",
+    "s": 44.7,
+    "e": 44.9
+   },
+   {
+    "w": " jego",
+    "s": 44.9,
+    "e": 45.1
+   },
+   {
+    "w": " napinacz.",
+    "s": 45.1,
+    "e": 45.94
+   }
+  ]
+ },
+ {
+  "start": 46.0,
+  "end": 49.82,
+  "text": " I piąty, syk spod maski, słodki zapach albo para.",
+  "words": [
+   {
+    "w": " I",
+    "s": 46.0,
+    "e": 46.3
+   },
+   {
+    "w": " piąty,",
+    "s": 46.3,
+    "e": 46.92
+   },
+   {
+    "w": " syk",
+    "s": 47.16,
+    "e": 47.36
+   },
+   {
+    "w": " spod",
+    "s": 47.36,
+    "e": 47.66
+   },
+   {
+    "w": " maski,",
+    "s": 47.66,
+    "e": 48.14
+   },
+   {
+    "w": " słodki",
+    "s": 48.4,
+    "e": 48.74
+   },
+   {
+    "w": " zapach",
+    "s": 48.74,
+    "e": 49.22
+   },
+   {
+    "w": " albo",
+    "s": 49.22,
+    "e": 49.54
+   },
+   {
+    "w": " para.",
+    "s": 49.54,
+    "e": 49.82
+   }
+  ]
+ },
+ {
+  "start": 50.32,
+  "end": 52.28,
+  "text": " To może być wyciek płynu chłodniczego.",
+  "words": [
+   {
+    "w": " To",
+    "s": 50.32,
+    "e": 50.48
+   },
+   {
+    "w": " może",
+    "s": 50.48,
+    "e": 50.62
+   },
+   {
+    "w": " być",
+    "s": 50.62,
+    "e": 50.86
+   },
+   {
+    "w": " wyciek",
+    "s": 50.86,
+    "e": 51.24
+   },
+   {
+    "w": " płynu",
+    "s": 51.24,
+    "e": 51.6
+   },
+   {
+    "w": " chłodniczego.",
+    "s": 51.6,
+    "e": 52.28
+   }
+  ]
+ },
+ {
+  "start": 52.62,
+  "end": 55.64,
+  "text": " Jeśli silnik się przegrzewa, bezpiecznie się zatrzymaj.",
+  "words": [
+   {
+    "w": " Jeśli",
+    "s": 52.62,
+    "e": 52.88
+   },
+   {
+    "w": " silnik",
+    "s": 52.88,
+    "e": 53.26
+   },
+   {
+    "w": " się",
+    "s": 53.26,
+    "e": 53.54
+   },
+   {
+    "w": " przegrzewa,",
+    "s": 53.54,
+    "e": 54.16
+   },
+   {
+    "w": " bezpiecznie",
+    "s": 54.38,
+    "e": 54.7
+   },
+   {
+    "w": " się",
+    "s": 54.7,
+    "e": 54.94
+   },
+   {
+    "w": " zatrzymaj.",
+    "s": 54.94,
+    "e": 55.64
+   }
+  ]
+ },
+ {
+  "start": 55.7,
+  "end": 58.38,
+  "text": " Wyłącz go i nie odkręcaj gorącego korka.",
+  "words": [
+   {
+    "w": " Wyłącz",
+    "s": 55.7,
+    "e": 56.08
+   },
+   {
+    "w": " go",
+    "s": 56.08,
+    "e": 56.38
+   },
+   {
+    "w": " i",
+    "s": 56.38,
+    "e": 56.62
+   },
+   {
+    "w": " nie",
+    "s": 56.62,
+    "e": 56.84
+   },
+   {
+    "w": " odkręcaj",
+    "s": 56.84,
+    "e": 57.42
+   },
+   {
+    "w": " gorącego",
+    "s": 57.42,
+    "e": 57.98
+   },
+   {
+    "w": " korka.",
+    "s": 57.98,
+    "e": 58.38
+   }
+  ]
+ },
+ {
+  "start": 58.38,
+  "end": 61.44,
+  "text": " Przegrzanie może skończyć się kosztownym remontem.",
+  "words": [
+   {
+    "w": " Przegrzanie",
+    "s": 58.38,
+    "e": 59.34
+   },
+   {
+    "w": " może",
+    "s": 59.34,
+    "e": 59.52
+   },
+   {
+    "w": " skończyć",
+    "s": 59.52,
+    "e": 59.92
+   },
+   {
+    "w": " się",
+    "s": 59.92,
+    "e": 60.1
+   },
+   {
+    "w": " kosztownym",
+    "s": 60.1,
+    "e": 60.68
+   },
+   {
+    "w": " remontem.",
+    "s": 60.68,
+    "e": 61.44
+   }
+  ]
+ },
+ {
+  "start": 61.78,
+  "end": 64.96,
+  "text": " Pamiętaj, głośniejsze radio nie naprawi samochodu.",
+  "words": [
+   {
+    "w": " Pamiętaj,",
+    "s": 61.78,
+    "e": 62.42
+   },
+   {
+    "w": " głośniejsze",
+    "s": 62.54,
+    "e": 63.04
+   },
+   {
+    "w": " radio",
+    "s": 63.04,
+    "e": 63.46
+   },
+   {
+    "w": " nie",
+    "s": 63.46,
+    "e": 63.86
+   },
+   {
+    "w": " naprawi",
+    "s": 63.86,
+    "e": 64.38
+   },
+   {
+    "w": " samochodu.",
+    "s": 64.38,
+    "e": 64.96
+   }
+  ]
+ },
+ {
+  "start": 65.38,
+  "end": 67.74,
+  "text": " A żeby mieć wydatki i serwis pod kontrolą,",
+  "words": [
+   {
+    "w": " A",
+    "s": 65.38,
+    "e": 65.5
+   },
+   {
+    "w": " żeby",
+    "s": 65.5,
+    "e": 65.64
+   },
+   {
+    "w": " mieć",
+    "s": 65.64,
+    "e": 65.86
+   },
+   {
+    "w": " wydatki",
+    "s": 65.86,
+    "e": 66.38
+   },
+   {
+    "w": " i",
+    "s": 66.38,
+    "e": 66.52
+   },
+   {
+    "w": " serwis",
+    "s": 66.52,
+    "e": 66.84
+   },
+   {
+    "w": " pod",
+    "s": 66.84,
+    "e": 67.06
+   },
+   {
+    "w": " kontrolą,",
+    "s": 67.06,
+    "e": 67.74
+   }
+  ]
+ },
+ {
+  "start": 67.94,
+  "end": 71.18,
+  "text": " pobierz moją darmową aplikację mobilną ile za kilometr.",
+  "words": [
+   {
+    "w": " pobierz",
+    "s": 67.94,
+    "e": 68.14
+   },
+   {
+    "w": " moją",
+    "s": 68.14,
+    "e": 68.38
+   },
+   {
+    "w": " darmową",
+    "s": 68.38,
+    "e": 68.86
+   },
+   {
+    "w": " aplikację",
+    "s": 68.86,
+    "e": 69.38
+   },
+   {
+    "w": " mobilną",
+    "s": 69.38,
+    "e": 70.0
+   },
+   {
+    "w": " ile",
+    "s": 70.0,
+    "e": 70.26
+   },
+   {
+    "w": " za",
+    "s": 70.26,
+    "e": 70.46
+   },
+   {
+    "w": " kilometr.",
+    "s": 70.46,
+    "e": 71.18
+   }
+  ]
+ },
+ {
+  "start": 71.5,
+  "end": 73.64,
+  "text": " Zapisuj naprawy, monitoruj spalanie,",
+  "words": [
+   {
+    "w": " Zapisuj",
+    "s": 71.5,
+    "e": 71.88
+   },
+   {
+    "w": " naprawy,",
+    "s": 71.88,
+    "e": 72.48
+   },
+   {
+    "w": " monitoruj",
+    "s": 72.64,
+    "e": 73.08
+   },
+   {
+    "w": " spalanie,",
+    "s": 73.08,
+    "e": 73.64
+   }
+  ]
+ },
+ {
+  "start": 73.98,
+  "end": 76.72,
+  "text": " kontroluj koszty utrzymania auta, planuj budżet",
+  "words": [
+   {
+    "w": " kontroluj",
+    "s": 73.98,
+    "e": 74.28
+   },
+   {
+    "w": " koszty",
+    "s": 74.28,
+    "e": 74.6
+   },
+   {
+    "w": " utrzymania",
+    "s": 74.6,
+    "e": 75.1
+   },
+   {
+    "w": " auta,",
+    "s": 75.1,
+    "e": 75.74
+   },
+   {
+    "w": " planuj",
+    "s": 75.94,
+    "e": 76.18
+   },
+   {
+    "w": " budżet",
+    "s": 76.18,
+    "e": 76.72
+   }
+  ]
+ },
+ {
+  "start": 76.72,
+  "end": 80.44,
+  "text": " i ustawiaj przypomnienia o przeglądzie, OC oraz wymianie oleju.",
+  "words": [
+   {
+    "w": " i",
+    "s": 76.72,
+    "e": 76.92
+   },
+   {
+    "w": " ustawiaj",
+    "s": 76.92,
+    "e": 77.42
+   },
+   {
+    "w": " przypomnienia",
+    "s": 77.42,
+    "e": 77.86
+   },
+   {
+    "w": " o",
+    "s": 77.86,
+    "e": 78.04
+   },
+   {
+    "w": " przeglądzie,",
+    "s": 78.04,
+    "e": 78.66
+   },
+   {
+    "w": " OC",
+    "s": 78.86,
+    "e": 79.16
+   },
+   {
+    "w": " oraz",
+    "s": 79.16,
+    "e": 79.5
+   },
+   {
+    "w": " wymianie",
+    "s": 79.5,
+    "e": 79.98
+   },
+   {
+    "w": " oleju.",
+    "s": 79.98,
+    "e": 80.44
+   }
+  ]
+ },
+ {
+  "start": 80.88,
+  "end": 82.74,
+  "text": " Zaobserwuj profil ile za kilometr",
+  "words": [
+   {
+    "w": " Zaobserwuj",
+    "s": 80.88,
+    "e": 81.42
+   },
+   {
+    "w": " profil",
+    "s": 81.42,
+    "e": 81.8
+   },
+   {
+    "w": " ile",
+    "s": 81.8,
+    "e": 82.04
+   },
+   {
+    "w": " za",
+    "s": 82.04,
+    "e": 82.28
+   },
+   {
+    "w": " kilometr",
+    "s": 82.28,
+    "e": 82.74
+   }
+  ]
+ },
+ {
+  "start": 82.74,
+  "end": 84.72,
+  "text": " po więcej motoryzacyjnych ciekawostek",
+  "words": [
+   {
+    "w": " po",
+    "s": 82.74,
+    "e": 83.0
+   },
+   {
+    "w": " więcej",
+    "s": 83.0,
+    "e": 83.28
+   },
+   {
+    "w": " motoryzacyjnych",
+    "s": 83.28,
+    "e": 84.04
+   },
+   {
+    "w": " ciekawostek",
+    "s": 84.04,
+    "e": 84.72
+   }
+  ]
+ },
+ {
+  "start": 84.72,
+  "end": 86.58,
+  "text": " i praktycznych porad dla kierowców.",
+  "words": [
+   {
+    "w": " i",
+    "s": 84.72,
+    "e": 84.94
+   },
+   {
+    "w": " praktycznych",
+    "s": 84.94,
+    "e": 85.58
+   },
+   {
+    "w": " porad",
+    "s": 85.58,
+    "e": 85.86
+   },
+   {
+    "w": " dla",
+    "s": 85.86,
+    "e": 86.06
+   },
+   {
+    "w": " kierowców.",
+    "s": 86.06,
+    "e": 86.58
+   }
+  ]
+ }
+]
