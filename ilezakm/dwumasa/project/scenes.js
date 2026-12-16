@@ -57,7 +57,7 @@ function captions(ctx, t) {
   const ws = TIM.words, gs = TIM.groups; let gi = -1;
   for (let i = 0; i < gs.length; i++) { if (t >= ws[gs[i][0]].s - 0.05) gi = i; else break; } if (gi < 0) return;
   const g = gs[gi], st = ws[g[0]].s - 0.05, nx = gs[gi + 1] ? ws[gs[gi + 1][0]].s - 0.05 : 1e9, end = Math.min(nx, ws[g[g.length - 1]].e + 0.5); if (t > end) return;
-  const kin = eo(P(t, st, st + 0.14)), kout = nx - end > 0.01 ? P(t, end - 0.15, end) : 0, acc = capColor(t);
+  const kin = eo(P(t, st, st + 0.14)), kout = nx - end > 0.01 ? P(t, end - 0.15, end) : 0, acc = capColor(ws[g[0]].s);
   const words = g.map(i => ws[i].w), sp = CAP_SIZE * 0.27, wid = words.map(s => tw(ctx, s, F.CAP, CAP_SIZE)), tot = wid.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
   let x = 540 - tot / 2; const y = CAP_Y + (1 - kin) * 10;
   ctx.save(); ctx.globalAlpha *= kin * (1 - kout); ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 3;
@@ -145,7 +145,7 @@ function callout2(ctx, x0, y0, lx, ly, label, sub, k, align = 'left') {
 }
 function sFly(ctx, t) {
   const cx = 540, cy = 830, R = lerp(300, 270, eio(P(t, T.dwumasa2 - 0.2, T.dwumasa2 + 0.6)));
-  const line = eio(P(t, 16.3, 17.7)), fill = eio(P(t, 17.4, 18.3));
+  const line = eio(P(t, 16.1, 17.4)), fill = eio(P(t, 17.2, 18.0));
   const d = eio(P(t, T.dwumasa2 - 0.2, T.dwumasa2 + 0.7)), cut = eio(P(t, T.sprezyn - 0.45, T.sprezyn + 0.15));
   const ph = P(t, T.tlumia - 0.1, T.tlumia + 0.4) * (1 - P(t, 25.0, 25.3)), phi = 0.11 * ph * Math.sin((t - T.tlumia) * TAU * 0.9);
   // jedno koło → masa wtórna maleje do środka (dwie masy)
@@ -187,10 +187,13 @@ function sWear(ctx, t) {
   const k = P(t, T.zuzywaja - 0.4, T.zuzywaja); if (k > 0) pill(ctx, 'ZUŻYCIE SPRĘŻYN I ELEMENTÓW', 540, 1240, { k, color: R_, size: 24 });
 }
 function sSympt(ctx, t) {
-  const cs = [[110, 520, 'luz', 'LUZ', 'NADMIERNY', T.luz], [570, 520, 'knock', 'STUKOT', 'METALICZNY', T.metaliczny], [110, 800, 'vibe', 'WIBRACJE', '', T.wibracje], [570, 800, 'jerk', 'SZARPANIE', '', T.szarpanie]];
+  const cs = [[110, 520, 'luz', 'LUZ', 'NADMIERNY', T.luz], [550, 520, 'knock', 'STUKOT', 'METALICZNY', T.metaliczny], [110, 800, 'vibe', 'WIBRACJE', '', T.wibracje], [550, 800, 'jerk', 'SZARPANIE', '', T.szarpanie]];
+  const ph = eo(P(t, 39.8, 40.3)) * 0.6; ctx.save(); ctx.setLineDash([8, 10]); ctx.lineWidth = 1.5;
+  for (const [x, y, , , , ts] of cs) { const k = 1 - P(t, ts - 0.45, ts - 0.1); if (k <= 0) continue; ctx.strokeStyle = hexA(C.white, 0.16 * ph * k); rr(ctx, x, y, 390, 250, 24); ctx.stroke(); }
+  ctx.restore();
   for (const [x, y, ic, ti, sb, ts] of cs) { const k = eo(P(t, ts - 0.45, ts - 0.05)); if (k <= 0) continue;
     ctx.save(); ctx.globalAlpha *= clamp(k * 1.4); ctx.translate((1 - k) * 70, 0); ctx.translate(x + 200, y + 125); ctx.rotate((1 - k) * 0.05); ctx.translate(-(x + 200), -(y + 125));
-    card(ctx, x, y, 400, 250, { r: 24 }); ctx.beginPath(); ctx.arc(x + 70, y + 74, 38, 0, TAU); ctx.fillStyle = hexA(O, 0.12); ctx.fill();
+    card(ctx, x, y, 390, 250, { r: 24 }); ctx.beginPath(); ctx.arc(x + 70, y + 74, 38, 0, TAU); ctx.fillStyle = hexA(O, 0.12); ctx.fill();
     glyph(ctx, ic, x + 70, y + 74, 46, O, 3.5); text(ctx, ti, x + 36, y + 182, { f: F.H, size: 46 }); if (sb) kicker(ctx, sb, x + 38, y + 220, { size: 21, color: M_, ls: 3 });
     ctx.restore(); }
   const k = P(t, T.podczas - 0.4, T.podczas); if (k > 0) pill(ctx, 'PRZY URUCHAMIANIU I GASZENIU', 540, 1130, { k, color: O, size: 24 });
@@ -201,22 +204,22 @@ function sUwaga(ctx, t) {
   ctx.restore();
 }
 function sCheck(ctx, t) {
-  card(ctx, 110, 500, 860, 640, { r: 28 }); kicker(ctx, 'MOŻLIWE PRZYCZYNY', 160, 562, { size: 20, color: M_, ls: 4 });
+  card(ctx, 110, 500, 840, 640, { r: 28 }); kicker(ctx, 'MOŻLIWE PRZYCZYNY', 160, 562, { size: 20, color: M_, ls: 4 });
   const rows = [['mount', 'PODUSZKA SILNIKA', 'ZUŻYTA', T.poduszka], ['injector', 'WTRYSKIWACZE', 'NIERÓWNA PRACA', T.wtrysk], ['tensioner', 'NAPINACZ PASKA', 'PASEK OSPRZĘTU', T.napinacz]];
   rows.forEach(([ic, ti, sb, ts], i) => { const y = 640 + i * 170, a = ts - 0.45, k = eo(P(t, a, a + 0.4)), on = 0.45 + 0.55 * k;
-    if (i) { ctx.fillStyle = C.line; ctx.fillRect(160, y - 35, 760, 1.5); }
+    if (i) { ctx.fillStyle = C.line; ctx.fillRect(160, y - 35, 740, 1.5); }
     ctx.save(); ctx.globalAlpha *= on; ctx.beginPath(); ctx.arc(210, y + 40, 46, 0, TAU); ctx.fillStyle = hexA(O, 0.1 * k + 0.04); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = hexA(O, 0.3 + 0.5 * k); ctx.stroke();
     glyph(ctx, ic, 210, 40 + y, 54, k > 0.3 ? O : M_, 3.5); text(ctx, ti, 290, y + 42, { f: F.H, size: 38 }); kicker(ctx, sb, 292, y + 80, { size: 21, color: M_, ls: 3 }); ctx.restore();
-    ctx.beginPath(); ctx.arc(880, y + 40, 26, 0, TAU); ctx.lineWidth = 2; ctx.strokeStyle = k > 0 ? hexA(O, 0.4 + 0.6 * k) : C.line; ctx.stroke();
-    if (k > 0) { ctx.save(); ctx.beginPath(); ctx.arc(880, y + 40, 26 * eo(k), 0, TAU); ctx.fillStyle = O; ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 5; ctx.lineCap = 'round';
-      poly(ctx, [[868, y + 41], [877, y + 50], [894, y + 31]], clamp((k - 0.4) / 0.6)); ctx.restore(); } });
+    ctx.beginPath(); ctx.arc(860, y + 40, 26, 0, TAU); ctx.lineWidth = 2; ctx.strokeStyle = k > 0 ? hexA(O, 0.4 + 0.6 * k) : C.line; ctx.stroke();
+    if (k > 0) { ctx.save(); ctx.beginPath(); ctx.arc(860, y + 40, 26 * eo(k), 0, TAU); ctx.fillStyle = O; ctx.fill(); ctx.strokeStyle = C.bg; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      poly(ctx, [[848, y + 41], [857, y + 50], [874, y + 31]], clamp((k - 0.4) / 0.6)); ctx.restore(); } });
 }
 function sClutch(ctx, t) {
   const pr = eio(P(t, T.wcisn - 0.15, T.wcisn + 0.45)), ch = eio(P(t, T.zmienia - 0.35, T.zmienia + 0.25));
   clutchPedal(ctx, 250, 560, 1.0, pr); kickerC(ctx, 'SPRZĘGŁO', 330, 1000, { size: 18 });
-  card(ctx, 470, 560, 500, 400, { r: 24 }); kicker(ctx, 'DŹWIĘK', 505, 610, { size: 21, color: M_, ls: 4 });
-  text(ctx, ch < 0.5 ? 'STUK' : 'ZMIANA', 935, 610, { f: F.M, size: 21, color: ch < 0.5 ? R_ : O, ls: 4, align: 'right' });
-  const ph = t * 0.9; wave(ctx, 505, 780, 430, 220, u => { const x = u * 4 + ph; const spikes = Math.exp(-((x % 1) * 9)) * Math.sin(x * 60) * 0.95;
+  card(ctx, 470, 560, 480, 400, { r: 24 }); kicker(ctx, 'DŹWIĘK', 505, 610, { size: 21, color: M_, ls: 4 });
+  text(ctx, ch < 0.5 ? 'STUK' : 'ZMIANA', 915, 610, { f: F.M, size: 21, color: ch < 0.5 ? R_ : O, ls: 4, align: 'right' });
+  const ph = t * 0.9; wave(ctx, 505, 780, 410, 220, u => { const x = u * 4 + ph; const spikes = Math.exp(-((x % 1) * 9)) * Math.sin(x * 60) * 0.95;
     return lerp(spikes + Math.sin(u * 40) * 0.05, Math.sin(u * 22 + ph * 3) * 0.22, ch); }, { color: mix(R_, O, ch), lw: 2.5, n: 400 });
   const a = P(t, T.wskazowka - 0.45, T.wskazowka - 0.05), b = P(t, T.dowod - 0.45, T.dowod - 0.05);
   if (a > 0) { pill(ctx, 'WSKAZÓWKA', b > 0 ? lerp(540, 345, eio(b)) : 540, 1130, { k: a, color: O, size: 28 }); }
@@ -260,7 +263,7 @@ function sPulse(ctx, t) {
 }
 function sDaily(ctx, t) {
   const days = ['PN', 'WT', 'ŚR', 'CZ', 'PT', 'SB', 'ND'];
-  days.forEach((d, i) => { const x = 160 + i * 127, y = 620, k = eo(P(t, T.powtarzasz - 0.3 + i * 0.12, T.powtarzasz + i * 0.12));
+  days.forEach((d, i) => { const x = 150 + i * 122, y = 620, k = eo(P(t, T.powtarzasz - 0.3 + i * 0.12, T.powtarzasz + i * 0.12));
     ctx.beginPath(); ctx.arc(x, y, 50, 0, TAU); ctx.fillStyle = k > 0 ? hexA(R_, 0.14 * k) : C.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = k > 0 ? hexA(R_, 0.3 + 0.7 * k) : C.line; ctx.stroke();
     text(ctx, d, x, y + 9, { f: F.M, size: 24, color: k > 0.5 ? R_ : M_, align: 'center' }); });
   const wk = eo(P(t, T.przysp - 0.45, T.przysp - 0.05)), wv = eio(P(t, T.przysp, T.przysp + 1.0));
@@ -273,74 +276,74 @@ function sDaily(ctx, t) {
 function sLow(ctx, t) {
   const rows = [[600, 'check', G, 'NISKIE OBROTY', '+ SPOKOJNY GAZ', 'OK', T.niskie - 0.1], [860, 'cross', R_, 'NISKIE OBROTY', '+ DUŻA MOC (GAZ DO PODŁOGI)', 'PRZECIĄŻENIE', T.dopoki - 0.1]];
   for (const [y, ic, col, ti, sb, st, ts] of rows) { const k = eo(P(t, ts - 0.4, ts)); if (k <= 0) continue;
-    ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 40); card(ctx, 110, y, 860, 220, { r: 26, border: hexA(col, 0.45) });
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 40); card(ctx, 110, y, 840, 220, { r: 26, border: hexA(col, 0.45) });
     ctx.beginPath(); ctx.arc(200, y + 110, 44, 0, TAU); ctx.fillStyle = hexA(col, 0.14); ctx.fill(); glyph(ctx, ic, 200, y + 110, 44, col, 5);
     text(ctx, ti, 280, y + 104, { f: F.H, size: 42 }); kicker(ctx, sb, 282, y + 146, { size: 22, color: col, ls: 2 });
-    text(ctx, st, 930, y + 60, { f: F.M, size: 21, color: col, align: 'right', ls: 3 }); ctx.restore(); }
+    text(ctx, st, 910, y + 60, { f: F.M, size: 21, color: col, align: 'right', ls: 3 }); ctx.restore(); }
 }
 function sCompare(ctx, t) {
-  const cols = [[110, 'DWUMASA', false], [560, 'SZTYWNE KOŁO', true]];
+  const cols = [[100, 'DWUMASA', false], [540, 'SZTYWNE KOŁO', true]];
   for (const [x, ti, single] of cols) { const k = eo(P(t, single ? T.sztywne - 0.4 : 90.95, single ? T.sztywne : 91.4)); if (k <= 0) continue;
     ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 40);
-    card(ctx, x, 500, 410, 700, { r: 28, border: single ? C.line : hexA(O, 0.5) });
-    flywheel(ctx, x + 205, 660, 112, { spin: 0.4, cut: single ? 0 : 1, single, shadow: false });
-    text(ctx, ti, x + 205, 840, { f: F.H, size: 36, align: 'center' });
+    card(ctx, x, 500, 400, 700, { r: 28, border: single ? C.line : hexA(O, 0.5) });
+    flywheel(ctx, x + 200, 660, 112, { spin: 0.4, cut: single ? 0 : 1, single, shadow: false });
+    text(ctx, ti, x + 200, 840, { f: F.H, size: 36, align: 'center' });
     ctx.restore(); }
   // tag TANIEJ
-  const tk = P(t, T.taniej - 0.4, T.taniej); if (tk > 0) pill(ctx, 'TANIEJ', 765, 530, { k: tk, color: G, size: 22, solid: true });
+  const tk = P(t, T.taniej - 0.4, T.taniej); if (tk > 0) pill(ctx, 'TANIEJ', 740, 530, { k: tk, color: G, size: 22, solid: true });
   // plusy dwumasy (stałe) i minusy jednomasy (na słowach)
   const plus = ['MNIEJ DRGAŃ', 'KOMFORT', 'OCHRONA SKRZYNI'], minus = [['WIĘKSZE DRGANIA', T.wieksze], ['MNIEJSZY KOMFORT', T.mniejszy], ['OBCIĄŻENIE SKRZYNI', T.obciazenie]];
   const pk = eo(P(t, 91.2, 91.7));
-  plus.forEach((s, i) => { const y = 920 + i * 76; ctx.save(); ctx.globalAlpha *= pk * 0.9; glyph(ctx, 'check', 160, y, 30, G, 5); kicker(ctx, s, 190, y + 8, { size: 22, color: Wh, ls: 1 }); ctx.restore(); });
+  plus.forEach((s, i) => { const y = 920 + i * 76; ctx.save(); ctx.globalAlpha *= pk * 0.9; glyph(ctx, 'check', 148, y, 30, G, 5); kicker(ctx, s, 176, y + 8, { size: 22, color: Wh, ls: 1 }); ctx.restore(); });
   minus.forEach(([s, ts], i) => { const k = eo(P(t, ts - 0.45, ts - 0.05)); if (k <= 0) return; const y = 920 + i * 76; ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 30, 0);
-    ctx.beginPath(); ctx.arc(612, y, 17, 0, TAU); ctx.fillStyle = hexA(R_, 0.18); ctx.fill(); glyph(ctx, 'minus', 612, y, 26, R_, 6); kicker(ctx, s, 642, y + 8, { size: 22, color: Wh, ls: 1 }); ctx.restore(); });
+    ctx.beginPath(); ctx.arc(590, y, 17, 0, TAU); ctx.fillStyle = hexA(R_, 0.18); ctx.fill(); glyph(ctx, 'minus', 590, y, 26, R_, 6); kicker(ctx, s, 618, y + 8, { size: 22, color: Wh, ls: 1 }); ctx.restore(); });
   const sk = P(t, T.pozorna - 0.4, T.pozorna); if (sk > 0) pill(ctx, 'POZORNA OSZCZĘDNOŚĆ', 540, 1270, { k: sk, color: R_, size: 26, solid: true });
 }
 function sRemember(ctx, t) {
-  const a = eo(P(t, T.zapamietaj - 0.4, T.zapamietaj - 0.05)), out = eio(P(t, T.dwumasa_z - 0.35, T.dwumasa_z + 0.1));
+  const a = eo(P(t, T.zapamietaj - 0.25, T.zapamietaj)), out = eio(P(t, T.dwumasa_z - 0.35, T.dwumasa_z + 0.1));
   mask(ctx, 0, 700, W, 170, a, out, () => text(ctx, 'ZAPAMIĘTAJ', 540, 840, { f: F.H, size: 132, color: O, align: 'center' }));
   const k = eo(P(t, T.dwumasa_z - 0.3, T.dwumasa_z + 0.2)); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 50);
-  card(ctx, 110, 600, 860, 520, { r: 30, border: hexA(O, 0.35) });
+  card(ctx, 110, 600, 840, 520, { r: 30, border: hexA(O, 0.35) });
   kicker(ctx, 'W JEDNYM ZDANIU', 170, 670, { size: 20, color: O, ls: 4 });
   text(ctx, 'DWUMASA NIE', 170, 770, { f: F.H, size: 62 }); text(ctx, 'JEST WIECZNA.', 170, 846, { f: F.H, size: 62 });
   const b = eo(P(t, T.ale2 - 0.35, T.ale2 + 0.1));
-  ctx.globalAlpha *= b; ctx.fillStyle = C.line; ctx.fillRect(170, 900, 740 * b, 1.5);
+  ctx.globalAlpha *= b; ctx.fillStyle = C.line; ctx.fillRect(170, 900, 720 * b, 1.5);
   rich(ctx, [['Ale', Wh], ['technika jazdy', G]], 170, 980, { f: F.CAP, size: 46 }); text(ctx, 'wydłuża jej żywotność.', 170, 1040, { f: F.CAP, size: 46 });
   ctx.restore();
 }
 function sComment(ctx, t) {
   const k = eo(P(t, 110.75, 111.25)); ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 40);
   kicker(ctx, 'KOMENTARZ', 140, 690, { size: 20, color: M_, ls: 4 });
-  card(ctx, 110, 720, 860, 150, { r: 75, border: hexA(O, 0.5) });
+  card(ctx, 110, 720, 840, 150, { r: 75, border: hexA(O, 0.5) });
   glyph(ctx, 'comment', 200, 795, 56, M_, 3.5);
   const s = 'Wymieniałem za … zł', n = Math.floor(s.length * P(t, T.napisz, T.napisz + 1.6)), typed = s.slice(0, n);
   text(ctx, n ? typed : 'Dodaj komentarz…', 260, 812, { f: F.CAP, size: 44, color: n ? Wh : '#5D626B' });
   if (n && Math.floor(t * 2.2) % 2 === 0 && n < s.length + 1) { const cx = 260 + tw(ctx, typed, F.CAP, 44) + 6; ctx.fillStyle = O; ctx.fillRect(cx, 772, 3, 52); }
-  ctx.beginPath(); ctx.arc(895, 795, 40, 0, TAU); ctx.fillStyle = n >= s.length ? O : hexA(O, 0.25); ctx.fill(); glyph(ctx, 'send', 895, 795, 40, C.bg, 6);
+  ctx.beginPath(); ctx.arc(875, 795, 40, 0, TAU); ctx.fillStyle = n >= s.length ? O : hexA(O, 0.25); ctx.fill(); glyph(ctx, 'send', 875, 795, 40, C.bg, 6);
   ctx.restore();
 }
 function sApp(ctx, t) {
   const pk = eo(P(t, 115.25, 115.75));
   if (pk <= 0) return;
   ctx.save(); ctx.globalAlpha *= pk; ctx.translate((1 - pk) * -60, 0);
-  phone(ctx, 100, 480, 340, 700, { screen: (sx, sy, sw, sh) => {
+  phone(ctx, 80, 480, 340, 700, { screen: (sx, sy, sw, sh) => {
     const g = ctx.createLinearGradient(0, sy, 0, sy + sh); g.addColorStop(0, '#0C1016'); g.addColorStop(1, '#07090C'); ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh);
     logoImg(ctx, sx + sw / 2, sy + sh * 0.4, 190, { radius: 0.22 });
     const nk = P(t, T.ile - 0.3, T.ile + 0.1);
     text(ctx, 'IleZaKm', sx + sw / 2, sy + sh * 0.4 + 160, { f: F.H, size: 44, align: 'center', alpha: 0.4 + 0.6 * nk });
     text(ctx, 'ILE ZA KILOMETR', sx + sw / 2, sy + sh * 0.4 + 200, { f: F.M, size: 22, color: M_, align: 'center', ls: 3 });
     pill(ctx, 'DARMOWA', sx + sw / 2, sy + sh - 80, { k: 1, color: G, size: 20 }); } });
-  text(ctx, 'Makieta poglądowa', 270, 1215, { f: F.M, size: 22, color: '#4C515B', align: 'center', ls: 1 });
+  text(ctx, 'Makieta poglądowa', 250, 1215, { f: F.M, size: 22, color: '#4C515B', align: 'center', ls: 1 });
   ctx.restore();
   const feats = [['wrench', 'NAPRAWY I TANKOWANIA', '', T.zapisuj], ['drop', 'RZECZYWISTE SPALANIE', '', T.monitoruj], ['road', 'KOSZT KAŻDEGO KM', '', T.sprawdzaj],
     ['wallet', 'BUDŻET MIESIĘCZNY', '', T.planuj], ['bell', 'PRZYPOMNIENIA', 'PRZEGLĄD · OC · OLEJ', T.ustawiaj]];
-  feats.forEach(([ic, ti, sb, ts], i) => { const k = eo(P(t, ts - 0.45, ts - 0.05)); if (k <= 0) return; const x = 480, y = 480 + i * 124;
-    ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 60, 0); card(ctx, x, y, 490, 106, { r: 22 });
+  feats.forEach(([ic, ti, sb, ts], i) => { const k = eo(P(t, ts - 0.45, ts - 0.05)); if (k <= 0) return; const x = 455, y = 480 + i * 124;
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 60, 0); card(ctx, x, y, 485, 106, { r: 22 });
     ctx.beginPath(); ctx.arc(x + 54, y + 53, 30, 0, TAU); ctx.fillStyle = hexA(O, 0.12); ctx.fill(); glyph(ctx, ic, x + 54, y + 53, 36, O, 4);
     const sz = Math.min(28, 28 * 350 / tw(ctx, ti, F.H, 28)); text(ctx, ti, x + 104, y + (sb ? 50 : 63), { f: F.H, size: sz }); if (sb) kicker(ctx, sb, x + 105, y + 82, { size: 22, color: M_, ls: 2 });
     ctx.restore(); });
-  const bk = P(t, T.bez - 0.4, T.bez); if (bk > 0) pill(ctx, 'BEZ ZAKŁADANIA KONTA', 725, 1150, { k: bk, color: G, size: 24, solid: true });
+  const bk = P(t, T.bez - 0.4, T.bez); if (bk > 0) pill(ctx, 'BEZ ZAKŁADANIA KONTA', 697, 1150, { k: bk, color: G, size: 24, solid: true });
 }
 function sCta(ctx, t) {
   const k = eo(P(t, 136.6, 137.1)); ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 40);
@@ -372,7 +375,7 @@ function init() {
     wszystko: w('Wszystko'), bez: w('bez'), zaobserwuj: w('Zaobserwuj') };
   DUR = TIM.duration;
   const H_ = (t, k, ...l) => ({ t, k, l });
-  HEAD = [H_(0, 'DIAGNOZA', [['STUKA CI', Wh]], [['DWUMASA?', O]]), H_(5.15, 'STUKOT'), H_(8.5, 'NAWYK', [['JEDEN NAWYK', Wh]], [['SKRACA ŻYWOTNOŚĆ', R_]]),
+  HEAD = [H_(0, 'DIAGNOZA', [['STUKA CI', Wh]], [['DWUMASA?', O]]), H_(5.42, 'STUKOT'), H_(8.5, 'NAWYK', [['JEDEN NAWYK', Wh]], [['SKRACA ŻYWOTNOŚĆ', R_]]),
     H_(13.4, 'BUDOWA', [['JAK DZIAŁA', Wh]], [['DWUMASA?', O]]), H_(16.1, 'KLASYCZNIE', [['KOŁO ZAMACHOWE', Wh]], [['JEDNA MASA', O]]),
     H_(T.dwumasa2 - 0.5, 'DWUMASA', [['DWIE MASY', Wh]], [['+ SPRĘŻYNY', O]]), H_(25.4, 'ANALOGIA', [['DZIAŁA JAK', Wh]], [['AMORTYZATOR', O]]),
     H_(29.3, 'EFEKT', [['NAPĘD PRACUJE', Wh]], [['PŁYNNIEJ', G]]), H_(36.5, 'Z CZASEM', [['SPRĘŻYNY', Wh]], [['SIĘ ZUŻYWAJĄ', R_]]),
@@ -381,14 +384,14 @@ function init() {
     H_(72.8, 'DUSZENIE SILNIKA', [['POTĘŻNE', Wh]], [['PULSACJE', R_]]), H_(78.0, 'CODZIENNIE?', [['SZYBSZE', Wh]], [['ZUŻYCIE', R_]]),
     H_(83.55, 'ROZWIĄZANIE', [['ZAMIAST DUSIĆ', Wh]], [['ZREDUKUJ BIEG', G]]), H_(86.2, 'ZASADA', [['NISKIE OBROTY', Wh]], [['≠ PROBLEM', G]]),
     H_(91.0, 'JEDNOMASA?', [['SZTYWNE KOŁO', Wh]], [['ZAMIAST DWUMASY?', O]]), H_(T.taniej - 0.5, 'JEDNOMASA?', [['TANIEJ', Wh], ['≠', R_], ['LEPIEJ', Wh]]),
-    H_(104.3, 'ZAPAMIĘTAJ'), H_(110.8, 'TWOJA KOLEJ', [['ILE CIĘ TO', Wh]], [['KOSZTOWAŁO?', O]]), H_(115.25, 'IleZaKm', [['WYDATKI', Wh]], [['POD KONTROLĄ', O]]),
+    H_(104.0, 'ZAPAMIĘTAJ'), H_(110.8, 'TWOJA KOLEJ', [['ILE CIĘ TO', Wh]], [['KOSZTOWAŁO?', O]]), H_(115.25, 'IleZaKm', [['WYDATKI', Wh]], [['POD KONTROLĄ', O]]),
     H_(T.pobierz - 0.5, 'APLIKACJA MOBILNA', [['POBIERZ', Wh], ['ZA DARMO', G]]), H_(T.wszystko - 0.5, 'IleZaKm', [['WSZYSTKO', Wh]], [['W JEDNYM MIEJSCU', O]]), H_(136.6, '')];
   HEAD.forEach(h => { h.l = h.l || []; });
   HOOKHEAD.B = { t: 0, k: 'DIAGNOZA', l: [] }; HOOKHEAD.C = { t: 0, k: 'NAWYK', l: [[['TEN NAWYK', Wh]], [['NISZCZY DWUMASĘ', R_]]] };
   const S_ = (a, fn, acc = O) => ({ a, fn, acc });
-  SC = [S_(0, sHook), S_(5.15, sStrike, R_), S_(8.5, sHabit, R_), S_(13.4, sDrive), S_(16.1, sFly), S_(25.35, sSchem, G), S_(36.45, sWear, R_), S_(39.8, sSympt),
+  SC = [S_(0, sHook), S_(5.42, sStrike, R_), S_(8.5, sHabit, R_), S_(13.4, sDrive), S_(16.1, sFly), S_(25.35, sSchem, G), S_(36.45, sWear, R_), S_(39.8, sSympt),
     S_(46.65, sUwaga), S_(47.7, sCheck), S_(55.25, sClutch), S_(62.8, sEnemy, R_), S_(65.75, sLug, R_), S_(72.75, sPulse, R_), S_(77.95, sDaily, R_), S_(83.5, sDown, G),
-    S_(86.15, sLow, G), S_(90.95, sCompare), S_(104.25, sRemember), S_(110.75, sComment), S_(115.2, sApp), S_(136.6, sCta)];
+    S_(86.15, sLow, G), S_(90.95, sCompare), S_(103.95, sRemember), S_(110.75, sComment), S_(115.2, sApp), S_(136.6, sCta)];
   SC.forEach((s, i) => { s.b = i + 1 < SC.length ? SC[i + 1].a : DUR + 1; });
   PUNCH = [[T.cztery - 0.15, T.posluchaj - 0.3], [T.najwiekszy - 0.15, 65.5], [T.zredukuj - 0.1, 86.0], [T.zapamietaj - 0.1, T.dwumasa_z - 0.2]];
 }
