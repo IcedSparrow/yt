@@ -1,6 +1,6 @@
 # PROJECT NOTES — "Love Is Reciprocal" (vertical cinematic short)
 
-Status: **Stage 3 of 9: beat sheet waiting for approval.** No picture or sound has been made yet.
+Status: **Stage 4 of 9: key visual previews waiting for approval.** Approved so far: all-illustrative imagery, hook C (philosophical). No voice or music yet.
 
 ---
 
@@ -12,10 +12,11 @@ Status: **Stage 3 of 9: beat sheet waiting for approval.** No picture or sound h
 | Structure reference | **MISSING** | None supplied. |
 | Motion / effects reference | **MISSING** | None supplied. |
 | Brand identity / guidelines | **MISSING** | I'll use the fallback palette and fonts from the brief. |
-| Licensed editorial photo of Statham & Huntington-Whiteley | **MISSING** | It needs a licence (Getty, Shutterstock Editorial, AP, etc.). I can't get one, and I won't use scraped images. |
+| Licensed editorial photo of Statham & Huntington-Whiteley | **Not needed** (all-illustrative approved) | It needs a licence (Getty, Shutterstock Editorial, AP, etc.). I can't get one, and I won't use scraped images. |
 | Narration audio | **MISSING** | It needs a TTS service (ElevenLabs or similar, original voice). None is set up in this environment yet. |
 | Licensed music | **MISSING** | It needs a licensed library track (Artlist, Musicbed, Epidemic). |
 | Narration script | ✅ Received | 137 words. At 130 wpm with the planned pauses, the voice runs about **68–72 s**. |
+| Fonts | ✅ `assets/fonts/`: Cormorant Garamond and Inter, both SIL Open Font License, from github.com/google/fonts |
 | Tools | ✅ ffmpeg, ffprobe, Python/PIL | These are enough for animatic stills, typography plates, captions, assembly, grading and loudness. |
 
 I haven't reviewed any reference, because none was supplied.
@@ -95,14 +96,32 @@ H.264 High, 1080×1920, native fps, CRF 16 / about 20 Mbps VBR, BT.709, AAC 320 
 
 ## 7. Decisions needed from you before step 4 (key visual previews)
 
-- **A. Imagery source.** (1) All-illustrative B-roll: real stock that you licence, or AI-generated shots clearly labelled as illustrative, with no celebrity likeness. *Recommended, because the attribution can't be verified.* (2) Add a licensed editorial photo of the couple for the opening only.
+- ~~**A. Imagery source.**~~ **Decided: all-illustrative.** (1) All-illustrative B-roll: real stock that you licence, or AI-generated shots clearly labelled as illustrative, with no celebrity likeness. *Recommended, because the attribution can't be verified.* (2) Add a licensed editorial photo of the couple for the opening only.
 - **B. Footage.** Upload the actual clips (or give stock IDs) into the repo, e.g. `footage/`. The YouTube link in `index.html` isn't usable source material.
 - **C. Voice.** Pick the TTS service you want (e.g. ElevenLabs with an original "designed" voice), or upload a recorded VO. I'll need the API key through the environment's credential form, not in chat.
 - **D. Music.** Upload a licensed track, or name the library.
-- **E. Hook.** Pick a default: A, B or C.
+- ~~**E. Hook.**~~ **Decided: C (philosophical).**
 
-## 8. Revision history
+## 8. Key visual previews (stage 4)
+
+Rendered by `tools/render_previews.py` into `previews/`. The script is reproducible and contains no photos or likenesses.
+
+| File | Beat | What it locks |
+|---|---|---|
+| `K1_hook_C_open.png` | 0 (0.0–1.5 s) | Recurring motif: **two empty chairs facing each other** in a warm pool of light. Serif hook line. |
+| `K2_hook_C_title.png` | 0 (2.6–4.0 s) | Title lock-up: "LOVE IS" in ivory, "RECIPROCAL." in champagne, gold rule; picture dimmed 45%. |
+| `K3_caption_style.png` / `K3b_caption_safe_zones.png` | 2 | Inter SemiBold 54 px, 2 lines, baseline at 71.5% of height, gold keyword. K3b shows it clears the bottom 20% and the right UI strip. |
+| `K4_reciprocity_title.png` | 11 | Full-frame typography moment, tracked caps. |
+| `K5_end_card.png` | 18 | End card reuses the hook frame, so the story closes where it opened. |
+| `hook_C_animatic.mp4` | 0 | 4.0 s, 1080×1920, 25 fps. 3% eased push-in; line fades in at 0.15–0.6 s and out at 1.45–1.85 s; picture dims at 1.9–2.7 s; title fades in at 2.55–3.05 s. Only one element moves at a time. |
+
+Design decision: the chairs motif appears at the hook (beat 0), the "not one-sided" empty-chair reveal (beat 17) and the end card (beat 18). That gives the piece a visual thesis instead of a stock montage. Beats 1–16 still need illustrative B-roll: licensed stock, or AI-generated shots clearly labelled as illustrative, with no celebrity likeness.
+
+QC on the previews: v1 had the title colliding with the chair backs and the floor line running through the captions. Both are fixed in v2 (title at 27% of height, captions at 71.5%).
+
+## 9. Revision history
 
 | Date | Rev | Change |
 |---|---|---|
 | 2026-12-20 | 0.1 | Asset audit, fact-check, beat sheet, hooks, audio/export specs. Celebrity attribution and childbirth-pain claim removed. |
+| 2026-12-20 | 0.2 | Decisions: all-illustrative, hook C. Fonts added. Key visual previews K1–K5 and hook animatic rendered; v2 fixes title/chair collision and caption/floor-line overlap. |
